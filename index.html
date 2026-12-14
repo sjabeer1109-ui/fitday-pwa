@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1421"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="رفيقي">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><title>رفيقي الصحي</title></head>
+<body>
+<header class="top"><div><div class="eyebrow">مساحتك اليومية</div><h1>رفيقي الصحي <span>✦</span></h1></div><button id="export" class="iconbtn">⇩</button></header>
+<nav class="tabs"><button class="tab active" data-tab="home">الرئيسية</button><button class="tab" data-tab="coach">المساعد</button><button class="tab" data-tab="workout">النشاط</button><button class="tab" data-tab="food">الوجبات</button><button class="tab" data-tab="habits">العادات</button><button class="tab" data-tab="stats">التحليلات</button></nav>
+<main>
+<section id="home" class="panel active">
+<div class="hero"><div><div class="eyebrow">أهلاً بك 👋</div><h2>يومك لا يحتاج أن يكون مثالياً.</h2><p>نخطط بمرونة، ونتعلم من الأيام المزدحمة.</p></div><div class="heroicon">🌱</div></div>
+<div class="grid2">
+<article class="stat"><span>💧 الماء</span><strong id="waterHome">0</strong><small>أكواب اليوم</small><button class="small" id="waterQuick">+ كوب</button></article>
+<article class="stat"><span>🚶 الحركة</span><strong id="stepsHome">—</strong><small>خطوات مسجلة</small><button class="small" data-jump="habits">تحديث</button></article>
+<article class="stat"><span>😴 النوم</span><strong id="sleepHome">—</strong><small>ساعات مسجلة</small><button class="small" data-jump="habits">تحديث</button></article>
+<article class="stat"><span>✨ إنجاز العادات</span><strong id="scoreHome">0%</strong><small>مؤشر تشجيعي فقط</small><button class="small" data-jump="stats">التفاصيل</button></article></div>
+<article class="card"><div class="between"><h3>اقتراح اليوم</h3><span class="pill">مرن</span></div><p id="dailyPrompt">اشرب ماء، وخذ استراحة حركة لطيفة، واختر وجبة متنوعة.</p><button class="primary" data-jump="coach">احكِ للمساعد كيف كان يومك</button></article>
+<article class="card"><h3>ملخص الأسبوع</h3><p class="muted" id="weeklySummary">ابدأ بتسجيل عاداتك لتظهر لك صورة أسبوعك.</p></article>
+</section>
+<section id="coach" class="panel">
+<div class="sectionhead"><div><div class="eyebrow">مساحة حوار خاصة</div><h2>المساعد اليومي</h2></div><span class="pill" id="aiStatus">وضع محلي</span></div>
+<article class="card"><p class="muted">احكِ له عن يومك، السفر، ضغط الدراسة، أو تعذّر الذهاب للنادي. سيحاول مساعدتك على ترتيب خطوة واقعية دون لوم. الوضع المحلي يعمل دون إنترنت؛ المحادثة الذكية عبر الإنترنت تحتاج إعداد الخادم الموضح في الدليل.</p>
+<div class="quickprompts"><button class="chip" data-prompt="هذا الأسبوع كنت مسافراً ولم أستطع الذهاب للنادي. ساعدني أرتب عودتي بهدوء.">كنت مسافراً</button><button class="chip" data-prompt="كان يومي مزدحماً ولم أنجز ما خططت له.">يومي مزدحم</button><button class="chip" data-prompt="اقترح لي وجبة منزلية متنوعة من مكونات بسيطة.">فكرة وجبة</button></div>
+<div id="chatLog" class="chatlog" aria-live="polite"><div class="bubble bot">أهلاً! كيف كان يومك؟ احكِ براحتك، ولا يوجد شيء تحتاج أن تعتذر عنه. 🌿</div></div>
+<div class="chatcomposer"><textarea id="chatInput" rows="2" placeholder="اكتب ما حدث معك اليوم..."></textarea><button id="sendChat" class="primary">إرسال</button></div>
+<div class="inline" style="margin-top:8px"><label class="filebutton">📷 إرفاق صورة طعام أو جهاز<input id="chatImage" type="file" accept="image/*" capture="environment"></label><span id="imageName" class="muted"></span></div><details class="settings"><summary>إعداد الاتصال الذكي (اختياري)</summary><label>رابط Worker الخاص بك</label><input id="workerUrl" type="url" placeholder="https://your-worker.workers.dev"><button id="saveWorker" class="secondary">حفظ رابط الاتصال</button><small class="muted">لا تضع مفتاح Gemini هنا؛ ضع المفتاح كـ Secret داخل الخادم فقط.</small></details>
+<p class="tiny muted">لا ترسل صوراً شخصية حساسة أو معلومات خاصة. المساعد ليس طبيباً أو معالجاً نفسياً؛ عند وجود مشكلة صحية تحدث مع ولي أمرك أو مختص موثوق.</p>
+</article></section>
+<section id="workout" class="panel">
+<div class="sectionhead"><div><div class="eyebrow">حركة مناسبة لقدرتك</div><h2>خطة النشاط</h2></div><span class="pill">قابلة للتغيير</span></div>
+<article class="card"><h3>خطة أسبوع مرنة</h3><p class="muted">الفكرة هي الحركة المتنوعة والراحة، وليس إجبار نفسك على جدول ثابت. اختر نشاطاً مريحاً وتوقف إذا شعرت بألم أو دوخة.</p><div id="planList" class="planlist"></div><div class="inline"><button id="missDay" class="secondary">فاتني يوم / كنت مسافراً</button><button id="resetPlan" class="textbtn">إعادة ترتيب الأسبوع</button></div><p id="planMessage" class="muted"></p></article>
+<article class="card"><h3>سجّل نشاطاً</h3><label>نوع النشاط</label><input id="activityName" placeholder="مشي، دراجة، تمارين خفيفة..."><label>المدة بالدقائق (اختياري)</label><input id="activityMinutes" type="number" min="1" max="300" placeholder="20"><button id="saveActivity" class="primary">حفظ النشاط</button></article>
+<article class="card"><h3>الأجهزة المتوفرة في النادي</h3><div class="inline"><input id="equipmentInput" placeholder="مثلاً: جهاز سحب علوي"><button id="addEquipment" class="small">إضافة</button></div><div id="equipmentList" class="chips"></div><p class="tiny muted">يمكنك إرفاق صورة الجهاز للمساعد الذكي بعد إعداد الاتصال. راجع اسم الجهاز بنفسك لأن تحليل الصور قد يخطئ.</p></article>
+<article class="card"><h3>مؤقت استراحة</h3><div id="timer" class="timer">01:30</div><div class="inline"><button id="timerStart" class="primary">ابدأ</button><button id="timerReset" class="secondary">إعادة</button></div></article>
+</section>
+<section id="food" class="panel">
+<div class="sectionhead"><div><div class="eyebrow">تنوع وراحة</div><h2>مذكرات الوجبات</h2></div></div>
+<article class="card"><h3>أضف وجبة</h3><label>ماذا تناولت؟</label><input id="mealName" placeholder="مثلاً: أرز ودجاج وسلطة"><label>ملاحظات اختيارية</label><textarea id="mealNote" placeholder="كيف كانت الوجبة؟ هل كانت منزلية؟"></textarea><button id="saveMeal" class="primary">حفظ الوجبة</button><p class="tiny muted">لا نحسب السعرات أو نضع أهدافاً لتقييد الطعام. الصور والتقديرات الآلية ليست قياساً دقيقاً.</p></article>
+<article class="card"><h3>اسأل عن صورة وجبة</h3><p class="muted">أرفق الصورة من تبويب المساعد واكتب: «صف مكونات هذه الوجبة واقترح إضافة متنوعة إن لزم».</p><div class="idea">🥗 وجبة متنوعة: مصدر بروتين + حبوب أو نشويات + خضار أو فاكهة، مع المرونة حسب المتاح.</div></article>
+<article class="card"><h3>أفكار بسيطة</h3><div class="idea"><b>فطور</b><p>بيض أو لبنة مع خبز وخضار أو فاكهة.</p></div><div class="idea"><b>غداء</b><p>دجاج أو بقوليات مع أرز أو بطاطا وسلطة.</p></div><div class="idea"><b>وجبة خفيفة</b><p>لبن أو زبادي مع فاكهة، أو مكسرات عند ملاءمتها.</p></div></article>
+</section>
+<section id="habits" class="panel">
+<div class="sectionhead"><div><div class="eyebrow">بلا مثالية</div><h2>العادات اليومية</h2></div></div>
+<article class="card"><h3>الماء</h3><div class="inline"><button id="waterMinus" class="secondary">−</button><strong id="waterCount">0</strong><button id="waterPlus" class="primary">+ كوب</button><button id="waterClear" class="secondary">تصفير اليوم</button></div></article>
+<article class="card"><h3>النوم والحركة</h3><label>الخطوات (اختياري)</label><input id="stepsInput" type="number" min="0" placeholder="عدد الخطوات"><label>ساعات النوم</label><input id="sleepInput" type="number" min="0" max="24" step=".5" placeholder="عدد الساعات"><label>ملاحظة اليوم</label><textarea id="dayNote" placeholder="كيف كان مزاجك؟ ما الذي ساعدك؟"></textarea><button id="saveHabits" class="primary">حفظ اليوم</button></article>
+<article class="card"><h3>تذكير</h3><p>إذا فاتك يوم بسبب سفر أو دراسة أو تعب، لا تحتاج إلى تعويضه. عد إلى روتينك بخطوة صغيرة عندما تكون مستعداً.</p></article>
+</section>
+<section id="stats" class="panel">
+<div class="sectionhead"><div><div class="eyebrow">ملاحظات لا أحكام</div><h2>التحليلات</h2></div></div>
+<article class="card"><h3>الماء خلال آخر 7 أيام</h3><canvas id="waterChart" height="190"></canvas></article>
+<article class="card"><h3>ساعات النوم خلال آخر 7 أيام</h3><canvas id="sleepChart" height="190"></canvas></article>
+<article class="card"><h3>النشاط المسجل خلال آخر 7 أيام</h3><canvas id="activityChart" height="190"></canvas></article>
+<article class="card"><h3>ملخص أسبوعي</h3><div id="statsSummary" class="history"></div><p class="tiny muted">الرسوم تعرض ما سجلته فقط، ولا تقيس اللياقة أو الصحة أو شكل الجسم.</p></article>
+<article class="card"><h3>البيانات والخصوصية</h3><button id="export2" class="primary">تصدير نسخة احتياطية</button><label class="filebutton">استيراد نسخة<input id="importFile" type="file" accept="application/json"></label><button id="clearAll" class="danger">حذف جميع البيانات</button></article>
+</section>
+</main><footer>رفيقك الصحي — التقدم المرن أفضل من الكمال 🌿</footer><div id="toast"></div><script src="app.js"></script></body></html>
